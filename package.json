@@ -56,7 +56,6 @@
     "intl-messageformat": "11.x"
   },
   "devDependencies": {
-    "cross-env": "10.x",
     "@cypress/code-coverage": "4.x",
     "@jest/globals": "30.x",
     "@microsoft/api-documenter": "^7.25.21",
@@ -69,6 +68,7 @@
     "@types/react": "19.x",
     "@types/react-dom": "19.x",
     "@types/shelljs": "0.8.x",
+    "cross-env": "10.x",
     "cypress": "15.21.2",
     "fs-extra": "11.x",
     "glob": "13.x",
@@ -100,7 +100,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.x",
+      "version": "~12.28.0",
       "onFail": "download"
     }
   },
