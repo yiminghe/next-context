@@ -46,6 +46,7 @@ export interface InternalCorsOptions extends CommonCorsOptions {
 export type MaybePromise<T> = T | Promise<T>;
 
 /**
+ *  CORS options for the middleware. including origin, methods, credentials...
  * @public
  */
 export interface CorsOptions extends CommonCorsOptions {
@@ -271,6 +272,7 @@ async function endOptionsRequest(
 }
 
 /**
+ * Create a CORS middleware function with the given options.
  * @public
  */
 export function middleware(

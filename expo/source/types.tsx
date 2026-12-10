@@ -145,6 +145,7 @@ export interface NextContextResponse extends HeaderOperation {
 export type NextContextType = 'page' | 'route' | 'action' | 'middleware';
 
 /**
+ * I18n payload data
  * @public
  */
 export interface I18nPayload {}
@@ -158,12 +159,13 @@ export interface I18nContext {
 }
 
 /**
+ * Shared context for client and server component
  * @public
  */
 export interface SharedContext {}
 
 /**
- *
+ * I18n configuration including messages, locale, timeZone, cacheKey and payload
  * @public
  */
 export interface I18nConfig {
