@@ -1,11 +1,3 @@
-const withBundleAnalyzer =
-  process.env.ANALYZE === 'true'
-    ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-      require('@next/bundle-analyzer')({
-        enabled: true,
-      })
-    : (a) => a;
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages:
@@ -30,4 +22,4 @@ const nextConfig = {
   },
 };
 
-module.exports = withBundleAnalyzer(nextConfig);
+module.exports = nextConfig;
