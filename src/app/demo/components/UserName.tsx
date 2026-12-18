@@ -1,7 +1,7 @@
 'use client';
 
 import { observer } from 'mobx-react-lite';
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { ClientContext } from '../../../client-context/ClientContext';
 import getUser from '../actions/getUser';
 import { runWithActionName } from '@/utils/utils';
@@ -10,6 +10,13 @@ import { getI18nContext } from 'next-context/i18n';
 export const UserName = observer(() => {
   const user = useContext(ClientContext);
   const [ret, setRet] = useState<any>('');
+
+  useEffect(() => {
+    console.log('mount UserName');
+    return () => {
+      console.log('unmount UserName');
+    };
+  }, []);
   return (
     <div>
       <div>client user: {user.name}</div>
@@ -21,7 +28,7 @@ export const UserName = observer(() => {
           const res = await runWithActionName('getUser', () =>
             getUser(Date.now()),
           );
-          console.log(res);
+          console.log('data-cy action', res);
           setRet(res);
         }}>
         get user by action
