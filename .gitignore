@@ -47,3 +47,4 @@ temp
 tsconfig.tsbuildinfo
 .nyc_output
 .swc/
+next-env.d.ts

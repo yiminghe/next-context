@@ -23,7 +23,7 @@ describe('index spec', () => {
 
   it('action passes', () => {
     cy.visit('/');
-    cy.get('[data-cy="action"]').click();
+    cy.get('[data-cy="action"][data-mounted="true"]').click();
     cy.get('#action').then(($) => {
       const data = JSON.parse($.val() as string);
       expect(data.user).to.equal('test');

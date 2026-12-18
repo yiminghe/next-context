@@ -10,9 +10,11 @@ import { getI18nContext } from 'next-context/i18n';
 export const UserName = observer(() => {
   const user = useContext(ClientContext);
   const [ret, setRet] = useState<any>('');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     console.log('mount UserName');
+    setMounted(true);
     return () => {
       console.log('unmount UserName');
     };
@@ -20,9 +22,9 @@ export const UserName = observer(() => {
   return (
     <div>
       <div>client user: {user.name}</div>
-      <a
-        href="#"
+      <button
         data-cy="action"
+        data-mounted={mounted}
         onClick={async (e) => {
           e.preventDefault();
           const res = await runWithActionName('getUser', () =>
@@ -32,7 +34,7 @@ export const UserName = observer(() => {
           setRet(res);
         }}>
         get user by action
-      </a>
+      </button>
       &nbsp;
       <div>
         from action:

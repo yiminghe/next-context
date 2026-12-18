@@ -5,7 +5,9 @@ const middleware = createMiddleware([
     let n = Date.now();
     req.set('x-request-id', String(++n));
     res.setHeader('x-response-id', String(++n));
-    res.cookie('x-response-a', String(++n), { maxAge: 600 });
+    if (!req.headers['next-action']) {
+      res.cookie('x-response-a', String(++n), { maxAge: 600 });
+    }
     await next();
   },
   async (__, next) => {
